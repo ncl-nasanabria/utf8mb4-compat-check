@@ -7,6 +7,8 @@ ALTER TABLE outbound_message
   MODIFY body MEDIUMTEXT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci NOT NULL;
 ```
 
+**Repository:** [ncl-nasanabria/utf8mb4-compat-check](https://github.com/ncl-nasanabria/utf8mb4-compat-check) (this report and the reproducible test).
+
 **Conclusion:** existing messages are unchanged byte for byte, and messages that were rejected before are now stored. No application change or restart is needed (`homing-pigeon-shore` stays `0.1.17`).
 
 ## 1. The problem
@@ -28,10 +30,11 @@ A message with a 4-byte character is refused with `ERROR 1366 (HY000): Incorrect
 - The messages are inserted the way the relay does: a `utf8mb4` connection, one message per `INSERT`.
 - A **baseline copy** of the old table is taken before the change and compared with the table after it.
 
-Run it from the `docker` folder of this evidence, passing a checkout of the repository:
+Run it from a clone of this evidence repository, passing a checkout of `homing-pigeon-shore`:
 
 ```bash
-cd docker
+git clone git@github.com:ncl-nasanabria/utf8mb4-compat-check.git
+cd utf8mb4-compat-check/docker
 ./run.sh <path to the homing-pigeon-shore repository>
 ```
 
